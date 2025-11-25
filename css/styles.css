@@ -1,0 +1,36 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    display: flex;
+    justify-content: center;
+    height: 100%;
+    flex-direction: column;
+    margin: 0;
+    gap: 5px;
+    background-color: honeydew;
+}
+
+.container {
+    display: flex;
+    border: 1px solid red;
+    width: 600px;
+    height: 600px;
+    flex-wrap: wrap;
+    align-self: center;
+}
+.box {
+    border: 1px solid black;
+    aspect-ratio: 1/1;
+    background-color: white;
+}
+.buttons {
+    align-self: center;
+}
+
+footer, header {
+    text-align: center;
+    background-color: lightblue;
+    padding: 25px;
+    font-size: 25px;
+}
