@@ -1,8 +1,8 @@
 const container = document.querySelector(".container") //grabs the container where the grid is
-const def = 16; //default size of grid for the first iteration (opening the website)
-const btn = document.querySelector(".grid-change"); //grabs the button for the newest grid
-newGrid(def);
-function newGrid(size) { //function called once the user clicks the button, it creates the new grid
+const newGrid = document.querySelector(".grid-change"); //grabs the button for the newest grid
+const reset = document.querySelector("#reset");
+let resize = 0;
+function grid(size = 16) { //function called once the user clicks the button, it creates the new grid
     const fullSize = size*size
     for (let j = 0; j < fullSize; j++) { //since the grid will be fixed, whenever a new grid is set up, i ask for the amount, and multiply it by itself, getting the area needed.
         let box = document.createElement("div");
@@ -14,18 +14,35 @@ function newGrid(size) { //function called once the user clicks the button, it c
         box.addEventListener('mouseenter', () => {
         box.style.backgroundColor = "black";
         box.style.border = "1px solid white";
-    })
-};
-    }
+        })
+    };
+}
+grid(16); //starting grid
+
     
-    
-btn.addEventListener('click', () => { //This event takes care of the 
-    const resize = prompt("Enter the new size");
+newGrid.addEventListener('click', () => { 
+    resize = Number(prompt("Enter the new size"));
     let toRemove = document.getElementsByClassName("box");
     for (let i = toRemove.length - 1; i >=0; i--){
         toRemove[i].remove()
     }
-    newGrid(resize);
+    grid(resize);
 });
+reset.addEventListener('click', () => {
+    if (resize == "") {
+        let toRemove = document.getElementsByClassName("box");
+        for (let i = toRemove.length - 1; i >=0; i--){
+            toRemove[i].remove()
+        }
+        grid(16);
+    }
+    else {
+        let toRemove = document.getElementsByClassName("box");
+        for (let i = toRemove.length - 1; i >=0; i--){
+            toRemove[i].remove()
+        }
+        grid(resize);
+    }
+})
 
 
